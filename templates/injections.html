@@ -1,0 +1,94 @@
+<!-- Injections Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Injections - MEDVIBE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .card {
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: rotateY(5deg) rotateX(5deg);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-100 to-indigo-100 min-h-screen font-sans text-gray-800">
+
+  <header class="bg-white shadow-md p-4 flex justify-between items-center sticky top-0 z-50">
+    <h1 class="text-2xl font-bold text-indigo-700">MEDVIBE - Injections</h1>
+     <nav class="space-x-4 text-sm sm:text-base">
+                    <a href="/" class="text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="/medicines" class="text-gray-700 hover:text-blue-600">Medicines</a>
+                    <a href="/cart" class="text-gray-700 hover:text-blue-600">Cart</a>
+                    <a href="/checkout" class="text-gray-700 hover:text-blue-600">Checkout</a>
+                    <a href="/profile" class="text-gray-700 hover:text-blue-600">Profile</a>
+                    <a href="/order-success" class="text-gray-700 hover:text-blue-600">Order-Success</a>
+                  </nav>
+  </header>
+
+  <main class="p-6">
+    <h2 class="text-3xl font-semibold text-center mb-8">Top Injection Medicines</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <div class="card bg-white rounded-2xl p-6 shadow-lg">
+        <img src="\static\images\insulin injection.jpg" alt="Insulin Injection" class="w-full h-40 object-contain mb-4">
+        <h3 class="text-lg font-bold mb-2">Insulin Injection</h3>
+        <p class="text-sm mb-4 text-gray-600">Used to control blood sugar in diabetes.</p>
+       <button onclick='addToCart("Insulin Injection", 25)' class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 shadow-md">Add to Cart</button>
+
+      </div>
+
+      <div class="card bg-white rounded-2xl p-6 shadow-lg">
+        <img src="\static\images\remderivir.jpg" alt="Vitamin B12 Injection" class="w-full h-40 object-contain mb-4">
+        <h3 class="text-lg font-bold mb-2">Inj Remdesvir 100mg</h3>
+        <p class="text-sm mb-4 text-gray-600">Boosts energy and nerve health.</p>
+       <button onclick='addToCart("Inj Remdesvir 100mg", 25)' class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 shadow-md">Add to Cart</button>
+
+      </div>  
+
+      <div class="card bg-white rounded-2xl p-6 shadow-lg">
+        <img src="\static\images\pcm.jpeg" alt="Tetanus Injection" class="w-full h-40 object-contain mb-4">
+        <h3 class="text-lg font-bold mb-2">PCM 150mg</h3>
+        <p class="text-sm mb-4 text-gray-600">Prevents tetanus infections after injuries.</p>
+        <button onclick='addToCart("PCM 150mg ", 25)' class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 shadow-md">Add to Cart</button>
+
+      </div>
+
+    </div>
+  </main>
+   <script>
+  function addToCart(name, price) {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const existingIndex = cart.findIndex(item => item.name === name);
+
+    if (existingIndex !== -1) {
+      cart[existingIndex].quantity += 1;
+    } else {
+      cart.push({ name, price, quantity: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Show toast notification
+    const toast = document.getElementById("toast");
+    toast.classList.remove("hidden");
+    toast.classList.add("opacity-100");
+
+    setTimeout(() => {
+      toast.classList.add("hidden");
+      toast.classList.remove("opacity-100");
+    }, 2000); // Hide after 2 seconds
+  }
+</script>
+
+  <footer class="bg-white text-center p-4 mt-10 text-sm text-gray-500">
+    &copy; 2025 MEDVIBE We only sell Genric Medicines | All Rights Reserved.
+  </footer>
+
+</body>
+</html>

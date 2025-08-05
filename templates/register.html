@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register - MEDVIBE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+<body class="min-h-screen flex items-center justify-center relative overflow-hidden">
+
+  <!-- Background Animation -->
+  <lottie-player
+    src="https://assets10.lottiefiles.com/packages/lf20_XEy4plhcQ9.json"
+    background="transparent"
+    speed="1"
+    style="position: absolute; width: 200%; height: 100%; z-index: -1;"
+    loop
+    autoplay>
+  </lottie-player>
+
+  <!-- Registration Container -->
+  <div class="bg-white/90 backdrop-blur-md rounded-2xl shadow-2xl flex max-w-4xl w-full overflow-hidden z-10 border border-gray-200">
+
+    <!-- Left Section -->
+    <div class="w-1/2 bg-white/70 p-6 flex items-center justify-center">
+      <img src="/static/images/medvibe.png" alt="MEDVIBE Logo" class="w-50 h-50 object-contain drop-shadow-lg">
+    </div>
+
+    <!-- Right Section -->
+    <div class="w-1/2 p-8">
+      <h2 class="text-2xl font-bold text-gray-800 text-center mb-6">Create Account</h2>
+
+      <form id="registerForm" class="space-y-4">
+        <input type="text" name="name" placeholder="Full Name" required
+               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-400" />
+
+        <input type="email" name="email" placeholder="Email Address" required
+               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-400" />
+
+        <input type="tel" name="phone" placeholder="Phone Number"
+               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-400" />
+
+        <input type="password" id="password" name="password" placeholder="Password" required
+               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-400" />
+
+        <input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm Password" required
+               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-400" />
+
+        <p id="errorMsg" class="text-red-500 text-sm hidden">Passwords must match and be strong!</p>
+
+        <button type="submit"
+                class="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-2 rounded-lg transition duration-300">
+          Register
+        </button>
+      </form>
+
+      <div class="flex items-center my-4">
+        <hr class="flex-grow border-gray-300">
+        <span class="mx-2 text-gray-400 text-sm">OR</span>
+        <hr class="flex-grow border-gray-300">
+      </div>
+
+      <a href="/login" class="block text-center text-sm text-green-600 hover:underline">
+        Already have an account? Log in
+      </a>
+    </div>
+  </div>
+
+  <!-- JavaScript for Validation and Redirect -->
+  <script>
+    const form = document.getElementById("registerForm");
+    const errorMsg = document.getElementById("errorMsg");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      const strongPassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&]).{8,}$/;
+
+      if (!strongPassword.test(password) || password !== confirmPassword) {
+        errorMsg.classList.remove("hidden");
+        return;
+      }
+
+      errorMsg.classList.add("hidden");
+
+      // Submit logic goes here (AJAX or form submission)
+      // Simulate success and redirect:
+      alert("Registered successfully!");
+      window.location.href = "/"; // Redirect to home page
+    });
+  </script>
+
+</body>
+</html>

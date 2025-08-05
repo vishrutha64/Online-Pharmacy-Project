@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Symptom Checker | Medivibe</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="relative min-h-screen flex items-center justify-center font-sans bg-cover bg-center" style="background-image: url('https://img.freepik.com/free-photo/flat-lay-pharmacy-concept-with-copy-space_23-2148504737.jpg');">
+
+  <!-- White overlay for contrast -->
+  <div class="absolute inset-0 bg-white bg-opacity-80 z-0"></div>
+
+  <!-- Main container -->
+  <div class="relative z-10 bg-white bg-opacity-90 p-8 rounded-xl shadow-xl w-full max-w-lg space-y-6">
+    <h1 class="text-3xl font-bold text-blue-800 text-center">🩺 Medvibe Symptom Checker</h1>
+    
+    <nav class="space-x-6 text-center text-blue-700 font-medium">
+      <a href="/" class="hover:text-blue-900">Home</a>
+      <a href="{{ url_for('medicines') }}" class="hover:text-blue-900">Medicines</a>
+    </nav>
+
+    <!-- Form Fields -->
+    <form onsubmit="return false;">
+      <label for="body-part" class="block text-lg font-semibold mb-2">1️⃣ Select the area of your body:</label>
+      <select id="body-part" onchange="populateSymptoms()" class="w-full p-3 border rounded-lg mb-4">
+        <option value="">-- Choose --</option>
+        <option value="head">Head</option>
+        <option value="chest">Chest</option>
+        <option value="stomach">Stomach</option>
+        <option value="limbs">Limbs</option>
+      </select>
+
+      <label for="symptom" class="block text-lg font-semibold mb-2">2️⃣ Select a symptom:</label>
+      <select id="symptom" onchange="showSuggestion()" class="w-full p-3 border rounded-lg mb-4">
+        <option value="">-- Choose --</option>
+      </select>
+
+      <div id="suggestion-box" class="hidden">
+        <h2 class="text-lg font-semibold mb-2">3️⃣ Possible Suggestion:</h2>
+        <div id="suggestion" class="p-4 bg-green-100 rounded-lg text-green-800 font-medium mb-4"></div>
+      </div>
+
+      <button onclick="resetForm()" class="bg-gray-600 text-white px-4 py-2 rounded-lg mt-4 w-full">🔁 Reset</button>
+    </form>
+  </div>
+
+  <script>
+    const symptoms = {
+      head: ["Headache", "Dizziness", "Blurred Vision"],
+      chest: ["Chest Pain", "Shortness of Breath", "Cough"],
+      stomach: ["Nausea", "Stomach Ache", "Indigestion"],
+      limbs: ["Joint Pain", "Swelling", "Numbness"]
+    };
+
+    const suggestions = {
+      "Headache": "You may be dehydrated or stressed. Consider resting and hydrating.",
+      "Dizziness": "It could be due to low blood sugar or ear issues. Monitor it.",
+      "Blurred Vision": "Possible eye strain or migraine. Seek medical help if persistent.",
+      "Chest Pain": "Seek immediate help. Could be serious like heart-related issues.",
+      "Shortness of Breath": "Could indicate a respiratory issue. See a doctor.",
+      "Cough": "Possibly a cold or infection. Monitor if it lasts more than 3 days.",
+      "Nausea": "May be food-related. Rest and stay hydrated.",
+      "Stomach Ache": "Could be gas or infection. Track if it gets worse.",
+      "Indigestion": "Avoid heavy meals. Try over-the-counter antacids.",
+      "Joint Pain": "Rest the joint and apply cold compress.",
+      "Swelling": "Could be inflammation or injury. Elevate the area.",
+      "Numbness": "May be nerve-related. Monitor and consult if frequent."
+    };
+
+    function populateSymptoms() {
+      const bodyPart = document.getElementById("body-part").value;
+      const symptomSelect = document.getElementById("symptom");
+      symptomSelect.innerHTML = `<option value="">-- Choose --</option>`;
+      if (bodyPart) {
+        symptoms[bodyPart].forEach(symptom => {
+          symptomSelect.innerHTML += `<option value="${symptom}">${symptom}</option>`;
+        });
+      }
+      document.getElementById("suggestion-box").classList.add("hidden");
+    }
+
+    function showSuggestion() {
+      const selectedSymptom = document.getElementById("symptom").value;
+      if (selectedSymptom && suggestions[selectedSymptom]) {
+        document.getElementById("suggestion").innerText = suggestions[selectedSymptom];
+        document.getElementById("suggestion-box").classList.remove("hidden");
+      } else {
+        document.getElementById("suggestion-box").classList.add("hidden");
+      }
+    }
+
+    function resetForm() {
+      document.getElementById("body-part").value = "";
+      document.getElementById("symptom").innerHTML = `<option value="">-- Choose --</option>`;
+      document.getElementById("suggestion-box").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>

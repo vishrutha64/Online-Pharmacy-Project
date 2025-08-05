@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout - MEDVIBE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 font-sans text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-white shadow-md p-4 sticky top-0">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-xl font-bold text-blue-600">MEDVIBE</h1>
+      <nav class="space-x-6 hidden md:flex">
+        <a href="{{ url_for('home') }}" class="hover:text-blue-600">Home</a>
+        <a href="{{ url_for('medicines') }}" class="hover:text-blue-600">Medicines</a>
+        <a href="{{ url_for('cart') }}" class="hover:text-blue-600">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Checkout Section -->
+  <section class="max-w-5xl mx-auto mt-10 bg-white rounded-xl shadow-lg p-8">
+    <h2 class="text-2xl font-semibold text-blue-700 mb-6">Checkout</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- Billing Information -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Billing Information</h3>
+        <form id="billingForm" class="space-y-4">
+          <input type="text" id="fullName" placeholder="Full Name" class="w-full p-3 border rounded-lg" required>
+          <input type="email" id="email" placeholder="Email Address" class="w-full p-3 border rounded-lg" required>
+          <input type="text" id="address" placeholder="Shipping Address" class="w-full p-3 border rounded-lg" required>
+          <input type="text" id="city" placeholder="City" class="w-full p-3 border rounded-lg" required>
+          <input type="text" id="zip" placeholder="ZIP Code" class="w-full p-3 border rounded-lg" required>
+        </form>
+      </div>
+
+      <!-- Order Summary & Payment -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Order Summary</h3>
+        <div id="cartItemsContainer" class="bg-gray-100 rounded-lg p-4 space-y-4"></div>
+
+        <div class="flex justify-between font-semibold border-t pt-2 mt-4">
+          <span>Total</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+
+        <div class="mt-6">
+          <h4 class="text-md font-semibold mb-2">Payment Method</h4>
+          <select id="paymentMethod" class="w-full p-3 border rounded-lg" onchange="showPaymentFields()">
+            <option value="credit">Credit Card</option>
+            <option value="upi">UPI</option>
+            <option value="cod">Cash on Delivery</option>
+          </select>
+
+          <div id="paymentFields" class="mt-4 space-y-2"></div>
+
+          <button onclick="placeOrder()" class="mt-4 w-full bg-green-600 text-white p-3 rounded-lg hover:bg-green-700">
+            Proceed to Checkout
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center text-sm text-gray-500 mt-10 p-4">
+    &copy; 2025 MEDVIBE We only sell Genric Medicines | All Rights Reserved
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const cartTotalSpan = document.getElementById("cartTotal");
+
+    let total = 0;
+
+    if (cart.length === 0) {
+      cartItemsContainer.innerHTML = "<p class='text-gray-600'>Your cart is empty.</p>";
+    } else {
+      cart.forEach((item, index) => {
+        total += parseFloat(item.price);
+
+        const div = document.createElement("div");
+        div.className = "flex justify-between border-b pb-2";
+        div.innerHTML = `
+          <div>
+            <p class="font-medium">${item.name}</p>
+            <p class="text-sm text-gray-500">₹${item.price}</p>
+          </div>
+          <button onclick="removeItem(${index})" class="text-red-500 text-sm hover:underline">Remove</button>
+        `;
+        cartItemsContainer.appendChild(div);
+      });
+
+      cartTotalSpan.textContent = `₹${total}`;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      location.reload();
+    }
+
+    function showPaymentFields() {
+      const method = document.getElementById("paymentMethod").value;
+      const container = document.getElementById("paymentFields");
+      container.innerHTML = "";
+
+      if (method === "credit") {
+        container.innerHTML = `
+          <label class="block font-medium text-sm">Card Number</label>
+          <input type="text" id="cardNumber" inputmode="numeric" maxlength="19"
+                 placeholder="1234 5678 9012 3456"
+                 class="w-full p-3 border rounded-lg"
+                 pattern="\\d{4}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}"
+                 title="Enter a 16-digit card number (with or without spaces)"
+                 required />
+        `;
+      } else if (method === "upi") {
+        container.innerHTML = `
+          <label class="block font-medium text-sm">UPI ID</label>
+          <input type="text" id="upiId" placeholder="yourname@bank"
+                 class="w-full p-3 border rounded-lg"
+                 pattern="^[\\w.-]+@[\\w.-]+$"
+                 title="Enter a valid UPI ID (e.g., yourname@bank)"
+                 required />
+        `;
+      }
+    }
+
+    function placeOrder() {
+      const method = document.getElementById("paymentMethod").value;
+      const cardInput = document.getElementById("cardNumber");
+      const upiInput = document.getElementById("upiId");
+
+      if (method === "credit") {
+        const cardNumber = cardInput.value.trim().replace(/\s+/g, '');
+        if (!/^\d{16}$/.test(cardNumber)) {
+          alert("Please enter a valid 16-digit card number.");
+          cardInput.focus();
+          return;
+        }
+      }
+
+      if (method === "upi") {
+        const upiId = upiInput.value.trim();
+        if (!/^[\w.-]+@[\w.-]+$/.test(upiId)) {
+          alert("Please enter a valid UPI ID (e.g., yourname@bank).");
+          upiInput.focus();
+          return;
+        }
+      }
+
+      if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+
+      const order = {
+        items: cart,
+        total,
+        paymentMethod: method,
+        cardNumber: method === "credit" ? cardInput.value : null,
+        upiId: method === "upi" ? upiInput.value : null,
+        date: new Date().toISOString(),
+      };
+
+      localStorage.removeItem("cart");
+      localStorage.setItem("lastOrder", JSON.stringify(order));
+
+      alert("Order placed successfully!");
+      window.location.href = "{{ url_for('order_success') }}";
+    }
+
+    // Load default payment fields
+    showPaymentFields();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Antibiotic Tablets - MEDVIBE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 font-sans text-gray-800">
+
+  <header class="bg-white shadow p-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-blue-600">MEDVIBE</h1>
+    <nav class="space-x-6">
+      <a href="/" class="hover:text-blue-600">Home</a>
+      <a href="/medicines" class="hover:text-blue-600">Medicines</a>
+      <a href="/track-order" class="hover:text-blue-600">Track Order</a>
+    </nav>
+  </header>
+
+  <section class="max-w-6xl mx-auto mt-10">
+    <h2 class="text-3xl font-bold text-blue-700 mb-6">Antibiotic Tablets</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Sample Antibiotics -->
+      <div class="bg-white rounded-xl shadow-md p-4 hover:shadow-lg transition transform hover:-translate-y-1">
+        <h3 class="text-lg font-semibold text-blue-700">Amoxicillin 500mg</h3>
+        <p class="text-gray-600">₹45</p>
+        <p class="text-sm text-gray-500 mt-2">Broad-spectrum antibiotic for bacterial infections.</p>
+        <button onclick="addToCart('Amoxicillin 500mg', 45)" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add to Cart</button>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-md p-4 hover:shadow-lg transition transform hover:-translate-y-1">
+        <h3 class="text-lg font-semibold text-blue-700">Azithromycin 250mg</h3>
+        <p class="text-gray-600">₹60</p>
+        <p class="text-sm text-gray-500 mt-2">Used for respiratory and skin infections.</p>
+        <button onclick="addToCart('Azithromycin 250mg', 60)" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add to Cart</button>
+      </div>
+    </div>
+
+    <h2 class="text-3xl font-bold text-blue-700 mt-12 mb-6">Other Common Medicines</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Paste general medicines from tablets page -->
+      <div class="bg-white p-4 rounded-2xl shadow-2xl hover:scale-105 hover:-rotate-1 transition-transform duration-300">
+        <img src="/static/images/Paracetamol.webp" alt="Paracetamol" class="w-full h-40 object-cover rounded-md mb-3 shadow-lg">
+        <h3 class="text-lg font-bold mb-1">Paracetamol 500mg</h3>
+        <p class="text-sm text-gray-600 mb-3">Used for fever and mild pain relief.</p>
+        <button onclick='addToCart("Paracetamol 500mg", 25)' class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-md">Add to Cart</button>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl shadow-2xl hover:scale-105 hover:rotate-1 transition-transform duration-300">
+        <img src="/static/images/ibuprofen 200mg.png" alt="Ibuprofen" class="w-full h-40 object-cover rounded-md mb-3 shadow-lg">
+        <h3 class="text-lg font-bold mb-1">Ibuprofen 200mg</h3>
+        <p class="text-sm text-gray-600 mb-3">Anti-inflammatory pain reliever.</p>
+        <button onclick='addToCart("Ibuprofen 200mg", 25)' class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-md">Add to Cart</button>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl shadow-2xl hover:scale-105 hover:-rotate-1 transition-transform duration-300">
+        <img src="/static/images/d3.jpg" alt="Vitamin D" class="w-full h-40 object-cover rounded-md mb-3 shadow-lg">
+        <h3 class="text-lg font-bold mb-1">Vitamin D Tablets</h3>
+        <p class="text-sm text-gray-600 mb-3">Boosts immunity and bone health.</p>
+        <button onclick='addToCart("Vitamin D Tablets", 25)' class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-md">Add to Cart</button>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl shadow-2xl hover:scale-105 hover:rotate-1 transition-transform duration-300">
+        <img src="/static/images/dolo 650.jpeg" alt="Dolo 650" class="w-full h-40 object-cover rounded-md mb-3 shadow-lg">
+        <h3 class="text-lg font-bold mb-1">Dolo 650</h3>
+        <p class="text-sm text-gray-600 mb-3">Helps relieve pain and fever.</p>
+        <button onclick='addToCart("Dolo 650", 25)' class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-md">Add to Cart</button>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl shadow-2xl hover:scale-105 hover:-rotate-1 transition-transform duration-300">
+        <img src="/static/images/crocin.jpeg" alt="Crocin Advance" class="w-full h-40 object-cover rounded-md mb-3 shadow-lg">
+        <h3 class="text-lg font-bold mb-1">Crocin Advance</h3>
+        <p class="text-sm text-gray-600 mb-3">Relieves fever and body pain effectively.</p>
+        <button onclick='addToCart("Crocin Advance", 30)' class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-md">Add to Cart</button>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl shadow-2xl hover:scale-105 hover:-rotate-1 transition-transform duration-300">
+        <img src="/static/images/cetirizine-10mg.jpg" alt="Cetirizine" class="w-full h-40 object-cover rounded-md mb-3 shadow-lg">
+        <h3 class="text-lg font-bold mb-1">Cetirizine 10mg</h3>
+        <p class="text-sm text-gray-600 mb-3">Used to relieve cold and allergy symptoms.</p>
+        <button onclick='addToCart("Cetirizine 10mg", 20)' class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-md">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg hidden transition-opacity duration-500 z-50">
+    Item added to cart!
+  </div>
+
+  <script>
+    function addToCart(name, price) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existingIndex = cart.findIndex(item => item.name === name);
+
+      if (existingIndex !== -1) {
+        cart[existingIndex].quantity += 1;
+      } else {
+        cart.push({ name, price, quantity: 1 });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      // Show toast notification
+      const toast = document.getElementById("toast");
+      toast.classList.remove("hidden");
+      toast.classList.add("opacity-100");
+
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("opacity-100");
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>

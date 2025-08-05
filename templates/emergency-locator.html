@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Emergency Locator | MEDVIBE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 text-gray-800 font-sans">
+    <header class="bg-white shadow p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-600">MEDVIBE</h1>
+            <nav class="space-x-6">
+                <a href="{{ url_for('home') }}" class="hover:text-blue-600">Home</a>
+                <a href="{{ url_for('medicines') }}" class="hover:text-blue-600">Medicines</a>
+                <a href="{{ url_for('emergency_locator') }}" class="text-blue-600 font-semibold">Emergency-Locator</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-8 text-center">
+        <h2 class="text-3xl font-bold text-red-600 mb-6">Emergency Locator</h2>
+        <p class="mb-4">Click the button below to detect your location and find nearby hospitals or pharmacies.</p>
+        <button onclick="getLocation()" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg mb-6">Locate Me</button>
+
+        <div id="location-output" class="mt-4 text-lg text-gray-700"></div>
+    </main>
+
+    <footer class="bg-white text-center p-4 mt-10 text-sm text-gray-500">
+        © 2025 MEDVIBE. All rights reserved.
+    </footer>
+
+    <script>
+        function getLocation() {
+            const output = document.getElementById("location-output");
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    position => {
+                        const lat = position.coords.latitude;
+                        const lon = position.coords.longitude;
+                        output.innerHTML = `
+                            📍 Latitude: ${lat.toFixed(5)}<br/>
+                            📍 Longitude: ${lon.toFixed(5)}<br/>
+                            <a href="https://www.google.com/maps/search/hospitals/@${lat},${lon},15z"
+                                target="_blank"
+                                class="text-blue-600 underline mt-2 inline-block">
+                                View Nearby Hospitals on Google Maps
+                            </a>
+                        `;
+                    },
+                    error => {
+                        output.textContent = "Unable to retrieve your location. Please enable location access.";
+                    }
+                );
+            } else {
+                output.textContent = "Geolocation is not supported by your browser.";
+            }
+        }
+    </script>
+</body>
+</html>

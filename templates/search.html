@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search Medicines</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-2xl mx-auto bg-white p-6 rounded shadow">
+    <h1 class="text-2xl font-bold mb-4">Search Medicines</h1>
+    
+    <input type="text" id="searchBox" placeholder="Enter medicine name..." 
+           class="w-full p-3 border rounded mb-4" oninput="searchMedicines()">
+
+    <ul id="results" class="space-y-2">
+      <!-- Results will appear here -->
+    </ul>
+    
+    <p id="noResults" class="text-red-500 hidden">No results found.</p>
+  </div>
+
+  <script>
+    const medicines = [
+      "Paracetamol", "Dolo", "Cough Syrup", "Vitamin D3",
+      "Pain Relief", "Antibiotic", "Insulin", "Metformin",
+      "Aspirin", "Ibuprofen", "Amoxicillin"
+    ];
+
+    function searchMedicines() {
+      const query = document.getElementById("searchBox").value.toLowerCase();
+      const resultsList = document.getElementById("results");
+      const noResultsMsg = document.getElementById("noResults");
+
+      // Clear previous results
+      resultsList.innerHTML = "";
+
+      if (query === "") {
+        noResultsMsg.classList.add("hidden");
+        return;
+      }
+
+      const filtered = medicines.filter(med => med.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        noResultsMsg.classList.remove("hidden");
+      } else {
+        noResultsMsg.classList.add("hidden");
+        filtered.forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          li.className = "p-3 bg-gray-100 rounded shadow";
+          resultsList.appendChild(li);
+        });
+      }
+    }
+  </script>
+</body>
+</html>

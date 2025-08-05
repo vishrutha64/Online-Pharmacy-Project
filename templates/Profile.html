@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile - MEDVIBE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 font-sans">
+
+  <!-- Navigation -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center p-4">
+      <h1 class="text-2xl font-bold text-blue-600">MEDVIBE</h1>
+      <nav class="space-x-6 hidden md:flex">
+        <a href="/" class="hover:text-blue-600">Home</a>
+        <a href="/medicines" class="hover:text-blue-600">Medicines</a>
+        <a href="/cart" class="hover:text-blue-600">Cart</a>
+		<a href="/emergency-locator" class="hover:text-blue-600">Emergency Locator</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- Profile Section -->
+  <section class="max-w-4xl mx-auto mt-12 bg-white rounded-xl shadow-md p-8">
+    <h2 class="text-2xl font-bold text-blue-700 mb-6">Your Profile</h2>
+
+    <!-- User Info -->
+    <div class="grid md:grid-cols-2 gap-6 mb-8">
+      <div>
+        <label class="block text-sm font-medium text-gray-600 mb-1">Full Name</label>
+        <input type="text" value="John Doe" class="w-full p-3 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-300">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-600 mb-1">Email</label>
+        <input type="email" value="john@example.com" class="w-full p-3 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-300">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-600 mb-1">Phone</label>
+        <input type="tel" value="+1 234 567 890" class="w-full p-3 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-300">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-600 mb-1">Date of Birth</label>
+        <input type="date" value="1995-05-20" class="w-full p-3 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-300">
+      </div>
+    </div>
+
+    <!-- Address -->
+    <h3 class="text-xl font-semibold text-gray-700 mb-4">Shipping Address</h3>
+    <textarea class="w-full p-3 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-300 mb-6" rows="3">123 Main Street, Chennai, Tamil Nadu, 600001</textarea>
+
+    <!-- Order History -->
+    <h3 class="text-xl font-semibold text-gray-700 mb-4">Order History</h3>
+    <ul class="divide-y divide-gray-200">
+      <li class="py-3">
+        <div class="flex justify-between items-center">
+          <span>Order #12345 - Paracetamol 500mg</span>
+          <span class="text-green-600 text-sm">Delivered</span>
+        </div>
+        <p class="text-sm text-gray-500">Placed on March 20, 2025</p>
+      </li>
+      <li class="py-3">
+        <div class="flex justify-between items-center">
+          <span>Order #12344 - Cough Syrup</span>
+          <span class="text-yellow-600 text-sm">In Transit</span>
+        </div>
+        <p class="text-sm text-gray-500">Placed on March 18, 2025</p>
+      </li>
+    </ul>
+
+    <!-- Save Button -->
+    <div class="text-right mt-6">
+      <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">Save Changes</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 py-6 mt-16">
+    <div class="text-center text-sm text-gray-600">
+      &copy; 2025 MEDVIBE We only sell Genric Medicines | All Rights Reserved.
+    </div>
+  </footer>
+
+</body>
+</html>

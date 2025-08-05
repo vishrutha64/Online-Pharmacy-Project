@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MEDVIBE - Online Pharmacy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeSlide {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #page-transition {
+      animation: fadeSlide 1s ease-in forwards;
+    }
+  </style>
+</head>
+<body class="bg-pink-100 text-black font-sans">
+  
+
+
+  <!-- Loader -->
+  <div id="loader" class="fixed inset-0 bg-white flex items-center justify-center z-50">
+    <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-blue-500 border-opacity-75"></div>
+  </div>
+
+  <!-- Top Navbar (Dashboard) -->
+   <!-- Hero Banner -->
+    <section class="relative bg-cover bg-center h-96" style="background-image: url('{{ url_for('static', filename='images/MEDVIBE.png') }}');">
+      <div class="absolute inset-0 bg-blue-900 bg-opacity-50 flex items-center justify-center">
+        <h2 class="text-white text-4xl md:text-5xl font-bold">Your Trusted Online Pharmacy</h2>
+      </div>
+    </section>
+    <div class="container mx-auto px-3 py-3 flex justify-between items-center   ">
+      <h1 class="text-2xl font-bold text-blue-600">MEDVIBE</h1>
+      <nav>
+          <ul class="flex flex-wrap gap-4 text-sm font-medium">
+          <li><a href="{{ url_for('home') }}" class="hover:text-blue-600">Home</a></li>
+          <li><a href="{{ url_for('medicines') }}" class="hover:text-blue-600">Medicines</a></li>
+          <li><a href="{{ url_for('prescription_recommendation') }}" class="hover:text-blue-600">Smart Prescription</a></li>
+          <li><a href="{{ url_for('subscription') }}" class="hover:text-blue-600">Subscriptions</a></li>
+          <li><a href="{{ url_for('Health_tips') }}" class="hover:text-blue-600">Health Tips</a></li>
+          <li><a href="{{ url_for('emergency_locator') }}" class="hover:text-blue-600">Emergency</a></li>
+           <!-- Add link to symptom checker if needed -->
+          <li><a href="{{ url_for('symptom_checker') }}" class="hover:text-blue-600">Symptom Checker</a></li>
+          <li><a href="{{ url_for('track_order') }}" class="hover:text-blue-600">order-Tracking</a></li>
+          <li><a href="{{ url_for('cart') }}" class="hover:text-blue-600">Cart</a></li>
+          <li><a href="{{ url_for('about') }}" class="hover:text-blue-600">About</a></li>
+          <li><a href="{{ url_for('login') }}" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">Login</a></li>
+          <li><a href="{{ url_for('register') }}" class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Page Content -->
+  <div id="page-transition" class="opacity-0 hidden pt-20">
+    <main class="p-4 md:p-8 overflow-y-auto">
+      <!-- Hero Section -->
+      
+      <!-- AI-Based Recommendations -->
+      <section class="py-12 bg-blue-50">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Recommended For You</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl shadow-md p-4 hover:shadow-lg transition">
+            <img src="\static\images\d3.jpg" alt="Vitamin D3" class="w-full h-40 object-contain mb-3" />
+            <h3 class="text-lg font-semibold text-gray-700">Vitamin D3 Tablets</h3>
+            <p class="text-sm text-gray-500 mb-3">Boosts immunity & bone strength</p>
+            
+          </div>
+          <div class="bg-white rounded-xl shadow-md p-4 hover:shadow-lg transition">
+            <img src="\static\images\cough.jpg"alt="Cough Syrup" class="w-full h-40 object-contain mb-3" />
+            <h3 class="text-lg font-semibold text-gray-700">Cough Syrup</h3>
+            <p class="text-sm text-gray-500 mb-3">Soothes throat irritation</p>
+            
+          </div>
+          <div class="bg-white rounded-xl shadow-md p-4 hover:shadow-lg transition">
+            <img src="\static\images\Paracetamol.webp" alt="Paracetamol" class="w-full h-40 object-contain mb-3" />
+            <h3 class="text-lg font-semibold text-gray-700">Paracetamol 500mg</h3>
+            <p class="text-sm text-gray-500 mb-3">Relieves fever & pain quickly</p>
+            
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- Featured Medicines -->
+      <section class="py-12 bg-white">
+        <h3 class="text-2xl font-semibold text-center text-blue-700 mb-8">Featured Medicines</h3>
+        <div class="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          <div class="border rounded-2xl shadow-2xl p-4 bg-white transform transition-transform duration-300 hover:scale-105 hover:-rotate-1 hover:z-10">
+            <img src="\static\images\tablets.png" alt="Tablets" class="w-full h-40 object-cover rounded-lg mb-4 shadow-lg">
+            <h4 class="text-lg font-bold mb-2">TABLETS</h4>
+            <p class="text-sm text-gray-700 mb-4">All types of tablets.</p>
+            <a href="/tablets" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-md hover:shadow-xl transition-shadow inline-block text-center">Buy Now</a>
+
+          </div>
+          <div class="border rounded-2xl shadow-2xl p-4 bg-white transform transition-transform duration-300 hover:scale-105 hover:rotate-1 hover:z-10">
+            <img src="\static\images\capsule.png" alt="Capsule" class="w-full h-40 object-cover rounded-lg mb-4 shadow-lg">
+            <h4 class="text-lg font-bold mb-2">CAPSULE</h4>
+            <p class="text-sm text-gray-700 mb-4">All types of capsule.</p>
+            <a href="/capsules" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-md hover:shadow-xl transition-shadow inline-block text-center">Buy Now</a>
+
+              </button>
+            </a>
+          </div>            
+      
+          <!-- Medicine 3 -->
+          <div class="border rounded-2xl shadow-2xl p-4 bg-white transform transition-transform duration-300 hover:scale-105 hover:-rotate-1 hover:z-10">
+            <img src="\static\images\Aspirin.png" alt="Aspirin" class="w-full h-40 object-cover rounded-lg mb-4 shadow-lg">
+            <h4 class="text-lg font-bold mb-2">ASPIRIN</h4>
+            <p class="text-sm text-gray-700 mb-4">Relieves pain and inflammation.</p>
+            <a href="/aspirin" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-md hover:shadow-xl transition-shadow inline-block text-center">Buy Now</a>
+
+          </div>
+      
+          <!-- Medicine 4 -->
+          <div class="border rounded-2xl shadow-2xl p-4 bg-white transform transition-transform duration-300 hover:scale-105 hover:rotate-1 hover:z-10">
+            <img src="\static\images\pain-relief.jpeg" alt="Pain Relief" class="w-full h-40 object-cover rounded-lg mb-4 shadow-lg">
+            <h4 class="text-lg font-bold mb-2">PAIN RELIEF</h4>
+            <p class="text-sm text-gray-700 mb-4">Quick relief from headaches and body pain.</p>
+            <a href="/pain-relief" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-md hover:shadow-xl transition-shadow inline-block text-center">Buy Now</a>
+
+          </div>
+      
+          <!-- Medicine 5 -->
+          <div class="border rounded-2xl shadow-2xl p-4 bg-white transform transition-transform duration-300 hover:scale-105 hover:-rotate-1 hover:z-10">
+            <img src="\static\images\antibiotic.jpeg" alt="Antibiotic" class="w-full h-40 object-cover rounded-lg mb-4 shadow-lg">
+            <h4 class="text-lg font-bold mb-2">ANTIBIOTIC</h4>
+            <p class="text-sm text-gray-700 mb-4">Cures bacterial infections effectively.</p>
+            <a href="/antibiotic" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-md hover:shadow-xl transition-shadow inline-block text-center">Buy Now</a>
+
+          </div>
+      
+          <!-- Medicine 6 -->
+          <div class="border rounded-2xl shadow-2xl p-4 bg-white transform transition-transform duration-300 hover:scale-105 hover:rotate-1 hover:z-10">
+            <img src="\static\images\cough.jpg" alt="Syrup" class="w-full h-40 object-cover rounded-lg mb-4 shadow-lg">
+            <h4 class="text-lg font-bold mb-2">SYRUP</h4>
+            <p class="text-sm text-gray-700 mb-4">Relieves cough and cold symptoms.</p>
+            <a href="/syrups" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-md hover:shadow-xl transition-shadow inline-block text-center">Buy Now</a>
+          </div>
+          <!--Medicine 7-->
+          <div class="border rounded-2xl shadow-2xl p-4 bg-white transform transition-transform duration-300 hover:scale-105 hover:rotate-1 hover:z-10">
+            <img src="\static\images\injections.jpg" alt="Medical Injection" class="w-full h-40 object-contain mb-3" />
+            <h3 class="text-lg font-semibold text-gray-700">Injections (1ml)</h3>
+            <p class="text-sm text-gray-500 mb-3">Energy boost & nerve support</p>
+            <a href="/injections" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-md hover:shadow-xl transition-shadow inline-block text-center">Buy Now</a>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Choose Us -->
+      <section class="py-12 bg-blue-50">
+        <h3 class="text-2xl font-semibold text-center text-blue-700 mb-8">Why Choose Us</h3>
+        <div class="grid gap-6 md:grid-cols-3 text-center">
+          <div>
+            <div class="text-blue-600 text-4xl mb-2">🚚</div>
+            <h4 class="text-lg font-semibold mb-1">Fast Delivery</h4>
+            <p class="text-sm text-gray-600">Get your medicines delivered quickly and safely.</p>
+          </div>
+          <div>
+            <div class="text-blue-600 text-4xl mb-2">✔️</div>
+            <h4 class="text-lg font-semibold mb-1">Verified Pharmacies</h4>
+            <p class="text-sm text-gray-600">We partner only with licensed pharmacies.</p>
+          </div>
+          <div>
+            <div class="text-blue-600 text-4xl mb-2">💰</div>
+            <h4 class="text-lg font-semibold mb-1">Affordable Prices</h4>
+            <p class="text-sm text-gray-600">Competitive pricing with amazing discounts.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 py-8 mt-8">
+    <div class="container mx-auto px-4 text-center text-sm text-gray-600">
+      <p>Contact: support@medvibe.com | 9876543210</p>
+      <div class="my-2 space-x-4">
+        <a href="#" class="hover:text-blue-600">Privacy Policy</a>
+        <a href="#" class="hover:text-blue-600">Terms of Service</a>
+      </div>
+      <div class="mt-2">
+        <span class="inline-block mx-2">🔗</span>
+        <span class="inline-block mx-2">📘</span>
+        <span class="inline-block mx-2">📸</span>
+      </div>
+      <p class="mt-4">© 2025 MEDVIBE. All rights reserved.</p>
+    </div>
+  </footer>
+  
+  <!-- Custom animations -->
+  <script>
+    document.querySelectorAll('[class*="animate-"]').forEach(el => {
+      el.classList.add("transition", "duration-1000", "ease-in-out");
+    });
+  </script>
+
+  <!-- Script for loader -->
+  <script>
+    window.addEventListener("load", () => {
+      const loader = document.getElementById("loader");
+      const page = document.getElementById("page-transition");
+      // Use a reasonable timeout for the loader
+      setTimeout(() => {
+        if(loader) loader.style.display = "none";
+        if(page) {
+            page.classList.remove("hidden");
+            page.classList.add("block");
+            // Optional: Explicitly set opacity if animation doesn't handle it perfectly
+            page.style.opacity = '1';
+        }
+      }, 500); // Adjust time as needed
+    });
+  </script>
+<!-- Chatbot Toggle Button -->
+<div class="fixed bottom-6 right-6 z-50">
+  <button onclick="toggleChatbot()" class="bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition">
+    💬
+  </button>
+</div>
+
+<!-- Chatbot Window -->
+<div id="chatbot" class="fixed bottom-20 right-6 w-80 bg-white border border-gray-300 rounded-xl shadow-lg hidden z-50">
+  <div class="p-4 border-b font-semibold text-blue-600">MedVibe Assistant</div>
+  <div id="chat-content" class="p-4 h-60 overflow-y-auto space-y-2 text-sm"></div>
+  <div class="flex border-t">
+    <input id="user-input" type="text" placeholder="Ask a question..." class="flex-grow p-2 text-sm border-none focus:outline-none">
+    <button onclick="sendMessage()" class="bg-blue-600 text-white px-4 hover:bg-blue-700 transition">Send</button>
+  </div>
+</div>
+<script>
+  const chatbot = document.getElementById('chatbot');
+  const chatContent = document.getElementById('chat-content');
+  const userInput = document.getElementById('user-input');
+
+  const responses = {
+    "hi": "Hello! How can I help you today?",
+    "what is medvibe": "MedVibe is your smart online pharmacy for fast, safe, and AI-powered medicine services.",
+    "i have fever": "For fever, we recommend Paracetamol 500mg or Dolo 650. Please consult a doctor for persistent fever.",
+    "pain": "Ibuprofen and Paracetamol are common pain relievers. Use as directed.",
+    "prescription": "You can upload prescriptions on the prescription page to get auto-recommendations.",
+    "bye": "Take care! Come back soon!"
+  };
+
+  function toggleChatbot() {
+    chatbot.classList.toggle("hidden");
+  }
+
+  function sendMessage() {
+    const msg = userInput.value.trim().toLowerCase();
+    if (!msg) return;
+
+    const userMsgDiv = document.createElement("div");
+    userMsgDiv.className = "text-right";
+    userMsgDiv.innerHTML = `<p class="bg-blue-100 inline-block p-2 rounded-lg">${userInput.value}</p>`;
+    chatContent.appendChild(userMsgDiv);
+
+    setTimeout(() => {
+      const botMsgDiv = document.createElement("div");
+      botMsgDiv.innerHTML = `<p class="bg-gray-100 inline-block p-2 rounded-lg">${responses[msg] || "Sorry, I didn’t understand that. Please try another question."}</p>`;
+      chatContent.appendChild(botMsgDiv);
+      chatContent.scrollTop = chatContent.scrollHeight;
+    }, 500);
+
+    userInput.value = "";
+  }
+</script>
+
+</body>
+
+</html>

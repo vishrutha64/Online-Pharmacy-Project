@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Health Tips - MEDVIBE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 text-gray-800 font-sans">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center p-4">
+            <h1 class="text-2xl font-bold text-blue-600">MEDVIBE</h1>
+            <nav class="space-x-6 hidden md:flex">
+                <a href="{{ url_for('home') }}" class="hover:text-blue-600">Home</a>
+                <a href="{{ url_for('medicines') }}" class="hover:text-blue-600">Medicines</a>
+                <a href="{{ url_for('profile') }}" class="hover:text-blue-600">Profile</a>
+                <a href="{{ url_for('subscription') }}" class="hover:text-blue-600">Subscription</a>
+                <a href="{{ url_for('emergency_locator') }}" class="hover:text-blue-600">Emergency Locator</a>
+
+            </nav>
+        </div>
+    </header>
+
+    <section class="py-12 text-center">
+        <h2 class="text-4xl font-bold text-blue-700">Stay Healthy, Stay Happy!</h2>
+        <p class="text-gray-600 mt-4">Here are some daily tips to keep your health in check.</p>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 py-6 grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+
+        <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+            <img src="\static\images\hydrated.jpg" alt="Stay Hydrated" class="w-full h-40 object-cover rounded-lg mb-4">
+            <h3 class="text-xl font-semibold mb-2">Stay Hydrated</h3>
+            <p class="text-sm text-gray-600">Drink at least 8 glasses of water daily. Helps maintain energy and flush toxins.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+            <img src="\static\images\meals.jpg" alt="Healthy Eating" class="w-full h-40 object-cover rounded-lg mb-4">
+            <h3 class="text-xl font-semibold mb-2">Eat Balanced Meals</h3>
+            <p class="text-sm text-gray-600">Include fruits, veggies, proteins, and good fats for a complete diet.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+            <img src="\static\images\exercise.jpg" alt="Exercise Daily" class="w-full h-40 object-cover rounded-lg mb-4">
+            <h3 class="text-xl font-semibold mb-2">Daily Exercise</h3>
+            <p class="text-sm text-gray-600">Aim for at least 30 minutes of physical activity every day to stay fit.</p>
+        </div>
+
+    </section>
+
+    <footer class="bg-gray-100 py-8 mt-10 text-center text-sm text-gray-600">
+        <p>Contact: support@medivibe.com | +1 234 567 890</p>
+        <p class="mt-2">&copy; 2025 MEDVIBE We only sell Genric Medicines | All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

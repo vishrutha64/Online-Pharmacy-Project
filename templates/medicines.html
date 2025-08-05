@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MEDVIBE - Online Medicine Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="text-2xl font-bold text-blue-600">MEDVIBE</div>
+      <ul class="flex gap-6 text-gray-700 font-medium">
+        <li><a href="/" class="hover:text-blue-600">Home</a></li>
+        <li><a href="/medicines" class="hover:text-blue-600">Medicines</a></li>
+        <li><a href="/cart" class="hover:text-blue-600">Cart</a></li>
+        <li><a href="/profile" class="hover:text-blue-600">Profile</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="max-w-7xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold mb-6 text-center text-blue-700">Shop Medicines</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="medicineGrid">
+      <!-- Medicine cards will be inserted here by JavaScript -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 py-6 mt-12">
+    <div class="text-center text-sm text-gray-600">
+      &copy; 2025 MEDVIBE. We only sell Generic Medicines | All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg opacity-0 transition-opacity duration-300 z-50">
+    Added to cart successfully!
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const medicines = [
+      { name: "Vitamin D3 Tablets", price: 120, img: "/static/images/d3.jpg", desc: "Supports bone health & immunity." },
+      { name: "Cough Syrup", price: 95, img: "/static/images/cough.jpg", desc: "Soothes throat and relieves cough." },
+      { name: "Paracetamol 500mg", price: 30, img: "/static/images/Paracetamol.webp", desc: "Reduces fever and body pain." },
+      { name: "Aspirin 75mg", price: 55, img: "/static/images/aspirin 75.jpeg", desc: "Used for mild pain & heart health." },
+      { name: "Aspirin EC", price: 95, img: "/static/images/aspirin EC.jpeg", desc: "Enteric-coated for stomach protection." },
+      { name: "Ibuprofen 400mg", price: 65, img: "/static/images/ibuprofen 400mg.jpg", desc: "Anti-inflammatory pain relief." },
+      { name: "Amoxicillin Capsule", price: 110, img: "/static/images/amoxicillin-500mg.png", desc: "Broad-spectrum antibiotic capsule." },
+      { name: "Insulin Injection", price: 275, img: "/static/images/insulin-injection.jpg", desc: "For diabetes blood sugar control." },
+      { name: "Vitamin C Chewables", price: 150, img: "/static/images/vitamin-c-chewable.jpg", desc: "Boosts immunity & skin health." },
+      { name: "Cetirizine 10mg", price: 20, img: "/static/images/cetirizine-10mg.jpg", desc: "Anti-allergic tablet." },
+      { name: "Montelukast LC", price: 90, img: "/static/images/montek lc.png", desc: "For allergy & asthma." },
+      { name: "Azithromycin 500mg", price: 150, img: "/static/images/azithromycin-500mg.jpg", desc: "Antibiotic for infections." },
+      { name: "Crocin Advance", price: 35, img: "/static/images/crocin.jpeg", desc: "For fever & headaches." },
+      { name: "Dolo 650", price: 40, img: "/static/images/dolo 650.jpeg", desc: "Powerful fever reducer." },
+      { name: "Liver Tonic Syrup", price: 130, img: "/static/images/d3.jpg", desc: "Improves liver function." },
+      { name: "ORS Sachets", price: 15, img: "/static/images/liver.jpg", desc: "For dehydration & diarrhea." },
+      { name: "Zincovit Multivitamin", price: 85, img: "/static/images/zincovit.jpeg", desc: "Daily multivitamin support." },
+      { name: "Digene Gel", price: 95, img: "/static/images/digene.jpeg", desc: "For acidity & gas." },
+      { name: "Rantac 150", price: 45, img: "/static/images/rantac.jpg", desc: "Reduces acidity & ulcers." },
+      { name: "Pantoprazole 40mg", price: 70, img: "/static/images/pantoprozole-tablets.jpg", desc: "Controls gastric acid." },
+      { name: "B Complex Syrup", price: 99, img: "/static/images/B Complex.jpg", desc: "Boosts energy & metabolism." },
+      { name: "Calcium Tablets", price: 115, img: "/static/images/calcium.jpeg", desc: "Strengthens bones & teeth." },
+      { name: "Neurobion Forte", price: 65, img: "/static/images/neurobion.jpeg", desc: "Nerve health booster." }
+    ];
+
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const index = cart.findIndex(item => item.name === name);
+      if (index !== -1) {
+        cart[index].quantity += 1;
+      } else {
+        cart.push({ name, price, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      showToast();
+    }
+
+    function showToast() {
+      const toast = document.getElementById("toast");
+      toast.classList.remove("hidden");
+      toast.classList.add("opacity-100");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("opacity-100");
+      }, 2000);
+    }
+
+    window.onload = () => {
+      const container = document.getElementById("medicineGrid");
+      medicines.forEach(med => {
+        const card = document.createElement("div");
+        card.className = "bg-white border rounded-xl shadow p-4";
+        card.innerHTML = `
+          <img src="${med.img}" alt="${med.name}" class="w-full h-40 object-contain rounded mb-3">
+          <h3 class="text-lg font-semibold">${med.name}</h3>
+          <p class="text-sm text-gray-600 mb-2">${med.desc}</p>
+          <p class="font-semibold mb-2">₹${med.price}</p>
+          <button onclick="addToCart('${med.name}', ${med.price})" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Add to Cart</button>
+        `;
+        container.appendChild(card);
+      });
+    };
+  </script>
+</body>
+</html>
